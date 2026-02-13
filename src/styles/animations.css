@@ -1,0 +1,102 @@
+/* Slick Carousel Styles */
+@import "slick-carousel/slick/slick.css"; 
+@import "slick-carousel/slick/slick-theme.css";
+
+/* Butterfly Animation Styles */
+.butterfly {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+
+.butterfly-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(to bottom, #ec4899, #be185d);
+  border-radius: 10px;
+  z-index: 2;
+}
+
+.butterfly-wing {
+  position: absolute;
+  width: 15px;
+  height: 20px;
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
+  border-radius: 50% 50% 50% 0;
+  top: 50%;
+  transform-origin: bottom right;
+  animation: flutter 0.3s ease-in-out infinite alternate;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+}
+
+.butterfly-wing-left {
+  right: 52%;
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+.butterfly-wing-right {
+  left: 52%;
+  transform: translateY(-50%) rotate(10deg) scaleX(-1);
+  animation-delay: 0.15s;
+}
+
+.butterfly-wing::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 10px;
+  background: linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 100%);
+  border-radius: 50% 50% 50% 0;
+  bottom: -8px;
+  right: 0;
+  opacity: 0.8;
+}
+
+@keyframes flutter {
+  0% {
+    transform: translateY(-50%) rotateX(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotateX(-35deg);
+  }
+}
+
+.butterfly-wing-right {
+  animation-name: flutter-right;
+}
+
+@keyframes flutter-right {
+  0% {
+    transform: translateY(-50%) rotate(10deg) scaleX(-1) rotateX(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotate(10deg) scaleX(-1) rotateX(-35deg);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fce7f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ec4899, #be185d);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #db2777, #9f1239);
+}
